@@ -1,0 +1,1 @@
+{ "name": "Strofa", "short_name": "Strofa", "start_url": "/mobile", "scope": "/mobile", "display": "standalone", "background_color": "#0f1013", "theme_color": "#0f1013", "icons": [{ "src": "/comune/icona.png", "sizes": "256x256", "type": "image/png" }] }

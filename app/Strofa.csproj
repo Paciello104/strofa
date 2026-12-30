@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <Version>0.16.0</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Strofa.ico</ApplicationIcon>
+    <!-- Leggerezza: niente dati ICU, un solo thread per il garbage collector. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Render\Shaders.hlsl" LogicalName="Shaders.hlsl" />
+    <!-- Gli stessi shader già compilati: li scrive "Prove shader app\Render\Shaders.bin". Se manca o è vecchio, si compilano all'avvio. -->
+    <EmbeddedResource Include="Render\Shaders.bin" LogicalName="Shaders.bin" Condition="Exists('Render\Shaders.bin')" />
+    <EmbeddedResource Include="Styles\Styles.json" LogicalName="Styles.json" />
+    <!-- I preset con una linea del tempo, uno per brano. -->
+    <EmbeddedResource Include="Scores\*.json" LogicalName="partiture/%(Filename)" />
+    <!-- Le pagine per telefono e TV. -->
+    <EmbeddedResource Include="Remote\Web\*" LogicalName="rete/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Strofa.ico" LogicalName="rete/Strofa.ico" />
+    <InternalsVisibleTo Include="Prove" />
+  </ItemGroup>
+
+</Project>

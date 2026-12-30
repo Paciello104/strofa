@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Strofa">
+<meta name="theme-color" content="#0f1013">
+<title>Strofa</title>
+<link rel="manifest" href="/mobile/app.webmanifest">
+<link rel="icon" href="/comune/icona.png">
+<link rel="apple-touch-icon" href="/comune/icona.png">
+<link rel="stylesheet" href="/comune/strofa.css">
+</head>
+<body class="telefono">
+<main>
+  <header><h1>Strofa</h1><span id="collegamento" role="status">Cerco il PC…</span></header>
+
+  <section id="attesa" class="scheda nascosto">
+    <p id="istruzioni"></p>
+    <div id="segno"></div>
+    <div id="nome" class="nome"></div>
+    <button id="ancora" class="primo nascosto">Chiedi di nuovo</button>
+  </section>
+
+  <div id="telecomando" class="nascosto">
+    <div id="anteprima"></div>
+    <div class="scheda">
+      <div class="testa"><div><strong id="titolo"></strong><span id="stato"></span></div></div>
+      <div class="riga"><span id="voce-anteprima">Anteprima su questo telefono</span><button id="mostra-anteprima" class="interruttore" role="switch" aria-checked="true" aria-labelledby="voce-anteprima"></button></div>
+    </div>
+
+    <h2>Televisori</h2>
+    <div id="richieste"></div>
+    <div id="schermi"></div>
+    <div id="vuoto" class="scheda"><p>Sulla TV apri il browser a questo indirizzo:</p><p><code id="indirizzo"></code></p><small>Comparirà un simbolo. Lo ritroverai qui, da confermare.</small></div>
+
+    <h2>Dimensione del testo</h2>
+    <div class="scheda">
+      <div class="riga"><label for="misura">Su tutti gli schermi</label><span id="percento" class="valore"></span></div>
+      <input id="misura" type="range" min="60" max="180" step="5" value="100">
+    </div>
+    <small id="note"></small>
+  </div>
+</main>
+<script src="/comune/strofa.js"></script>
+<script src="/mobile/pagina.js"></script>
+</body>
+</html>

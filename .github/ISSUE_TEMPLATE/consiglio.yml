@@ -1,0 +1,70 @@
+name: Un consiglio per Strofa
+description: Un'idea, qualcosa da migliorare o qualcosa che non funziona. English is fine too.
+title: "Consiglio: "
+labels: ["consiglio"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie! Strofa è ancora in evoluzione e i consigli di chi la usa servono davvero.
+        **Quello che scrivi qui è pubblico:** non inserire dati personali e non incollare testi di canzoni, bastano titolo e artista.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Di che cosa si tratta?
+      options:
+        - Un'idea nuova
+        - Qualcosa che c'è già ma può migliorare
+        - Qualcosa che non funziona
+        - Un parere generale
+    validations:
+      required: true
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Quale parte di Strofa riguarda?
+      multiple: true
+      options:
+        - Testo a tempo con la musica
+        - Ricerca dei testi
+        - Aspetto, sfondi ed effetti
+        - Personalizzazione e pannello
+        - Schermo intero
+        - Sfondo del desktop (Wallpaper)
+        - Sopra agli altri programmi (Overlay)
+        - Barra audio
+        - Velocità e consumi
+        - Altro
+    validations:
+      required: true
+  - type: textarea
+    id: racconto
+    attributes:
+      label: Raccontami
+      description: Se qualcosa non funziona, scrivi che cosa hai fatto, che cosa è successo e che cosa ti aspettavi. Puoi trascinare qui un'immagine o un video.
+      placeholder: Mi piacerebbe che…
+    validations:
+      required: true
+  - type: textarea
+    id: motivo
+    attributes:
+      label: In che occasione ti servirebbe?
+      description: Facoltativo. Aiuta a capire da che cosa cominciare.
+    validations:
+      required: false
+  - type: input
+    id: versione
+    attributes:
+      label: Versione di Strofa
+      description: Facoltativo.
+      placeholder: "0.16.0"
+    validations:
+      required: false
+  - type: input
+    id: computer
+    attributes:
+      label: Windows e scheda video
+      description: Facoltativo, utile solo se qualcosa non funziona.
+      placeholder: Windows 11, GeForce RTX 3060
+    validations:
+      required: false
